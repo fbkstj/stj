@@ -3,13 +3,13 @@
     const layers = Array.from(carousel.querySelectorAll("img"));
     const toggle = carousel.querySelector("button");
     const slides = [
-        "01-realistic-circuit-and-title-subtitle-kai.webp",
-        "02-blueprint-wide-title-subtitle-kai.webp",
-        "03-isometric-wide-title-subtitle-kai.webp",
-        "04-watercolor-wide-title-subtitle-kai.webp",
-        "05-minimal-wide-title-subtitle-kai.webp",
-        "06-retro-wide-title-subtitle-kai.webp",
-        "07-quantum-wide-title-subtitle-kai.webp"
+        "01-realistic-circuit-and-title-subtitle-xingshu-v2.webp",
+        "02-blueprint-wide-title-subtitle-xingshu-v2.webp",
+        "03-isometric-wide-title-subtitle-xingshu-v2.webp",
+        "04-watercolor-wide-title-subtitle-xingshu-v2.webp",
+        "05-minimal-wide-title-subtitle-xingshu-v2.webp",
+        "06-retro-wide-title-subtitle-xingshu-v2.webp",
+        "07-quantum-wide-title-subtitle-xingshu-v2.webp"
     ];
     const directory = new URL(".", document.currentScript.src);
     let visible = 0;
