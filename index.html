@@ -465,6 +465,20 @@
         }
         .mock-group + .nav-sub-item { margin-top: 0; }
         .mock-list-sep { border-top: 1px solid var(--border); margin: 4px 0; }
+        /* 基本電學：每章可開合（2026-12-09 老師要求） */
+        .ch-fold + .ch-fold { border-top: 1px solid var(--border); }
+        .ch-toggle {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+            background: transparent; border: 0; border-radius: 6px; font-family: inherit; text-align: left;
+            padding: 0.55rem 0.75rem; font-size: 0.9rem; font-weight: 800; color: var(--text-main);
+            cursor: pointer; white-space: nowrap;
+        }
+        .ch-toggle::after { content: '▸'; color: var(--text-muted); font-size: 0.85rem; transition: transform 0.15s ease; }
+        .ch-toggle[aria-expanded="true"]::after { transform: rotate(90deg); }
+        .ch-toggle:hover { background: var(--tint-bg); color: var(--tint-ink); }
+        .ch-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+        .ch-items { display: none; flex-direction: column; gap: 2px; padding: 0 0 0.35rem 0.6rem; }
+        .ch-fold.open > .ch-items { display: flex; }
         .nav-sub-item .mock-date { margin-left: 1rem; font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
         .nav-sub-item.mock-lock { color: var(--text-muted); font-size: 0.85rem; }
 
@@ -1295,63 +1309,82 @@
                     </div>
                     <div class="mega-col has-flyout">
                         <button class="mega-heading" type="button" aria-expanded="false">📘 基本電學（上）全 6 章</button>
-                        <div class="mega-list">
-                            <div class="mock-group">⚛️ 第 1 章 電學基本概念</div>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6pJypSPdXos">1-1 電的特性及應用<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/SB9l12IFDE0">1-2 電的單位、1-3 電能<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/XTPxAZ7zlDI">1-4 電荷<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/bK_GE2BxfnI">1-5 電壓<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/D3kr40W_0WI">1-6 電流<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/W5PsWrdQsuY">1-7 電功率（上）：功率、電能與電費<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6ShFTpNI_b8">1-7 電功率（下）：損失與效率<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6pJypSPdXos?playlist=6pJypSPdXos,SB9l12IFDE0,XTPxAZ7zlDI,bK_GE2BxfnI,D3kr40W_0WI,W5PsWrdQsuY,6ShFTpNI_b8">全 7 集完整連播<span class="ext" aria-hidden="true">↗</span></button>
-                            <div class="mock-list-sep"></div>
-                            <div class="mock-group">⚡ 第 2 章 電阻</div>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/d6x6vE6imyg">2-1 電阻及電導<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/A8yRuKE4ZB0">2-2 各種電阻器與色碼電阻<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/zfBedDSr3ck">2-3 歐姆定律<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/9nYGcmsBufE">2-4 電阻溫度係數<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/qgT3XOC4jO4">2-5 焦耳定律<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLX16ZFQbShLo">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
-                            <div class="mock-list-sep"></div>
-                            <div class="mock-group">🔌 第 3 章 串並聯電路</div>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/Cm_VsV6pt6s">3-1 串聯電路的定義及特性<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/90VP102f2CA">3-2 克希荷夫電壓定律、分壓原理<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/LMQ3hQhajoU">3-3 並聯電路的定義及特性<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mGixg7aTOk0">3-4 克希荷夫電流定律、分流原理<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/VWVRrAT5WWY">3-5 電壓源及電流源<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/oMPyzXRZPIE">3-6 Y 形及 Δ 形電路互換法<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/65i32zlLLHQ">3-7 惠斯登電橋及其電路<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6A_MW0uuVzY">3-8 串並聯電路應用實例（選讀）<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLKVJEkAGrX9Y">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
-                            <div class="mock-list-sep"></div>
-                            <div class="mock-group">🧮 第 4 章 直流網路分析</div>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/GMLTi2-kIGA">4-1 節點電壓法<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mpFAkIWARmE">4-2 迴路電流法<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/f2eJsuEHAmA">4-3 重疊定理<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/OMLOb2FprD0">4-4 戴維寧定理<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/ASRv0wHlSXg">4-5 最大功率轉移定理（選讀）<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/QuQN9tqV_Zg">4-6 諾頓定理<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/Uo0lQcHETMM">4-7 戴維寧與諾頓之轉換<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLcpgLV0I95Yw">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
-                            <div class="mock-list-sep"></div>
-                            <div class="mock-group">🔋 第 5 章 電容與靜電</div>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/kBj7l3o26d4">5-1 電容器<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/8zkp5CMUl9k">5-2 電容量（上）：定義與並聯<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/FdLwS4e7cBg">5-2 電容量（下）：串聯與儲能<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/KmBnQe-B3jc">5-3 電場及電位（上）：電力線與電場強度<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/0SbI4qByadU">5-3 電場及電位（下）：電位與帶電金屬球<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLKtkws77n89I">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
-                            <div class="mock-list-sep"></div>
-                            <div class="mock-group">🧲 第 6 章 電感與電磁</div>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mIskJF_OjK4">6-1 電感器<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/wne_p9qKIb8">6-2 電感量（上）：自感與互感<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/EOxs5fgUjCY">6-2 電感量（下）：串並聯與儲能<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/4K988lTvnHg">6-3 磁的基本概念（上）：磁力線與磁通密度<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6CIPFfzH0K0">6-3 磁的基本概念（下）：磁動勢與磁滯<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/B01fK88jBvo">6-4 電磁效應（電生磁）<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/hMGl_Za8m1I">6-5 電磁感應（磁生電）<span class="ext" aria-hidden="true">↗</span></button>
-                            <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mIskJF_OjK4?playlist=mIskJF_OjK4,wne_p9qKIb8,EOxs5fgUjCY,4K988lTvnHg,6CIPFfzH0K0,B01fK88jBvo,hMGl_Za8m1I">全 7 集完整連播<span class="ext" aria-hidden="true">↗</span></button>
+                        <div class="mega-list ch-accordion">
+                            <div class="ch-fold">
+                                <button class="ch-toggle" type="button" aria-expanded="false">⚛️ 第 1 章 電學基本概念</button>
+                                <div class="ch-items">
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6pJypSPdXos">1-1 電的特性及應用<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/SB9l12IFDE0">1-2 電的單位、1-3 電能<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/XTPxAZ7zlDI">1-4 電荷<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/bK_GE2BxfnI">1-5 電壓<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/D3kr40W_0WI">1-6 電流<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/W5PsWrdQsuY">1-7 電功率（上）：功率、電能與電費<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6ShFTpNI_b8">1-7 電功率（下）：損失與效率<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6pJypSPdXos?playlist=6pJypSPdXos,SB9l12IFDE0,XTPxAZ7zlDI,bK_GE2BxfnI,D3kr40W_0WI,W5PsWrdQsuY,6ShFTpNI_b8">全 7 集完整連播<span class="ext" aria-hidden="true">↗</span></button>
+                                </div>
+                            </div>
+                            <div class="ch-fold">
+                                <button class="ch-toggle" type="button" aria-expanded="false">⚡ 第 2 章 電阻</button>
+                                <div class="ch-items">
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/d6x6vE6imyg">2-1 電阻及電導<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/A8yRuKE4ZB0">2-2 各種電阻器與色碼電阻<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/zfBedDSr3ck">2-3 歐姆定律<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/9nYGcmsBufE">2-4 電阻溫度係數<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/qgT3XOC4jO4">2-5 焦耳定律<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLX16ZFQbShLo">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
+                                </div>
+                            </div>
+                            <div class="ch-fold">
+                                <button class="ch-toggle" type="button" aria-expanded="false">🔌 第 3 章 串並聯電路</button>
+                                <div class="ch-items">
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/Cm_VsV6pt6s">3-1 串聯電路的定義及特性<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/90VP102f2CA">3-2 克希荷夫電壓定律、分壓原理<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/LMQ3hQhajoU">3-3 並聯電路的定義及特性<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mGixg7aTOk0">3-4 克希荷夫電流定律、分流原理<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/VWVRrAT5WWY">3-5 電壓源及電流源<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/oMPyzXRZPIE">3-6 Y 形及 Δ 形電路互換法<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/65i32zlLLHQ">3-7 惠斯登電橋及其電路<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6A_MW0uuVzY">3-8 串並聯電路應用實例（選讀）<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLKVJEkAGrX9Y">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
+                                </div>
+                            </div>
+                            <div class="ch-fold">
+                                <button class="ch-toggle" type="button" aria-expanded="false">🧮 第 4 章 直流網路分析</button>
+                                <div class="ch-items">
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/GMLTi2-kIGA">4-1 節點電壓法<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mpFAkIWARmE">4-2 迴路電流法<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/f2eJsuEHAmA">4-3 重疊定理<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/OMLOb2FprD0">4-4 戴維寧定理<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/ASRv0wHlSXg">4-5 最大功率轉移定理（選讀）<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/QuQN9tqV_Zg">4-6 諾頓定理<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/Uo0lQcHETMM">4-7 戴維寧與諾頓之轉換<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLcpgLV0I95Yw">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
+                                </div>
+                            </div>
+                            <div class="ch-fold">
+                                <button class="ch-toggle" type="button" aria-expanded="false">🔋 第 5 章 電容與靜電</button>
+                                <div class="ch-items">
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/kBj7l3o26d4">5-1 電容器<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/8zkp5CMUl9k">5-2 電容量（上）：定義與並聯<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/FdLwS4e7cBg">5-2 電容量（下）：串聯與儲能<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/KmBnQe-B3jc">5-3 電場及電位（上）：電力線與電場強度<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/0SbI4qByadU">5-3 電場及電位（下）：電位與帶電金屬球<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/playlist?list=PLKtkws77n89I">整門課播放清單<span class="ext" aria-hidden="true">↗</span></button>
+                                </div>
+                            </div>
+                            <div class="ch-fold">
+                                <button class="ch-toggle" type="button" aria-expanded="false">🧲 第 6 章 電感與電磁</button>
+                                <div class="ch-items">
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mIskJF_OjK4">6-1 電感器<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/wne_p9qKIb8">6-2 電感量（上）：自感與互感<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/EOxs5fgUjCY">6-2 電感量（下）：串並聯與儲能<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/4K988lTvnHg">6-3 磁的基本概念（上）：磁力線與磁通密度<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/6CIPFfzH0K0">6-3 磁的基本概念（下）：磁動勢與磁滯<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/B01fK88jBvo">6-4 電磁效應（電生磁）<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/hMGl_Za8m1I">6-5 電磁感應（磁生電）<span class="ext" aria-hidden="true">↗</span></button>
+                                    <button class="nav-sub-item" type="button" data-src="https://www.youtube.com/embed/mIskJF_OjK4?playlist=mIskJF_OjK4,wne_p9qKIb8,EOxs5fgUjCY,4K988lTvnHg,6CIPFfzH0K0,B01fK88jBvo,hMGl_Za8m1I">全 7 集完整連播<span class="ext" aria-hidden="true">↗</span></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="mega-col has-flyout">
@@ -2506,6 +2539,7 @@
 
     function setActiveSubItem(src) {
         document.querySelectorAll('.nav-sub-item').forEach(el => el.classList.toggle('active', !!src && el.getAttribute('data-src') === src));
+        document.querySelectorAll('.ch-accordion .nav-sub-item.active').forEach(el => openChapter(el.closest('.ch-fold'), true));
     }
 
     // Router Implementation with Hash (#page/name)
@@ -2646,6 +2680,23 @@
         });
     });
     document.querySelectorAll('.nav-group').forEach(g => g.addEventListener('mouseleave', () => closeFlyouts(null)));
+
+    // 基本電學：每章點章名開合，一次只展開一章
+    function openChapter(fold, open) {
+        const acc = fold.closest('.ch-accordion');
+        if (open) acc.querySelectorAll('.ch-fold.open').forEach(f => { if (f !== fold) openChapter(f, false); });
+        fold.classList.toggle('open', open);
+        fold.querySelector('.ch-toggle').setAttribute('aria-expanded', String(open));
+    }
+    document.querySelectorAll('.ch-accordion .ch-toggle').forEach(t => {
+        t.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const fold = t.closest('.ch-fold');
+            openChapter(fold, !fold.classList.contains('open'));
+            const col = t.closest('.mega-col');
+            if (col) col.dispatchEvent(new Event('mouseenter'));   // 高度改變後重新定位浮動選單
+        });
+    });
 
     function resetSubmenus() {
         document.querySelectorAll('.nav-sub.open').forEach(o => o.classList.remove('open'));
