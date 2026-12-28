@@ -36,7 +36,7 @@ td.wrap{white-space:normal;min-width:15em}
 footer{text-align:center;color:#5b6777;font-size:.88rem;padding:20px}
 @media(max-width:640px){.kms{grid-template-columns:1fr}main{padding:4px 14px 32px}.stage{grid-template-columns:1fr;gap:18px}.disp{justify-content:center}.eq li{grid-template-columns:1fr}th,td{padding:7px 9px}}
 </style></head><body>
-<header><h1>用基本邏輯閘顯示學號</h1><p>計數器從 0 數到 6：數 0 到 5 時，依序顯示學號的六個數字；數到 6 時全暗。只用 NOT、AND、OR 三種閘。</p><p><a href="https://fbkstj.github.io/s2/course115/" target="_blank" rel="noopener">到 115年高一程式設計研習課程網站</a></p></header>
+<header><h1>用基本邏輯閘顯示學號</h1><p>計數器從 0 數到 6：數 0 到 5 時，依序顯示學號的六個數字；數到 6 時全暗。只用 NOT、AND、OR 三種閘。</p></header>
 <main>
 <div class="pick" role="group" aria-label="選擇學號範例"><span>範例學號：</span><span id="pk"></span></div>
 <section><h2>看電路怎麼動</h2><p>按「下一個」，看計數值怎麼變成學號。下面兩個表格會跟著標出目前的狀態。</p>
@@ -65,8 +65,7 @@ footer{text-align:center;color:#5b6777;font-size:.88rem;padding:20px}
 <div class="box"><h3>模擬結果</h3><p id="res"></p><p>這個電路只在 Tinkercad 模擬過，還沒有用真的 IC 接過。</p></div></section>
 <section><h2>接線時要注意</h2><div class="box"><ul class="p"><li>三顆 IC 都是第 14 腳接 5 V、第 7 腳接 GND。</li><li>七段顯示器是共陰極，COM 接 GND。每一段都要串一個電阻。</li><li>沒用到的輸入腳接 GND，不要空著。</li><li>模擬用 330 Ω。用真的 IC 時改成 1 kΩ，<span id="amp"></span>每顆 IC 的電源腳旁再加一個 0.1 µF 電容。</li></ul></div></section>
 <section><h2>換成自己的學號</h2><div class="box"><ol><li>把六個數字填進真值表，計數 6 那一列全部填 0。</li><li>找出完全相同的段，它們可以共用同一個輸出。</li><li>化簡每一段，優先使用別段已經算好的結果，閘會少很多。</li><li>數一數 NOT、AND、OR 各要幾個。74HC04 有 6 個 NOT，74HC08 和 74HC32 各有 4 個閘。</li><li>接好後，七個狀態都要核對一次。</li></ol></div></section>
-<p class="back"><a href="https://fbkstj.github.io/s2/course115/" target="_blank" rel="noopener">到 115年高一程式設計研習課程網站</a></p>
-</main><footer>115年高一程式設計研習課程</footer>
+</main><footer>數位邏輯</footer>
 <script>
 const FONT={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg',' ':''};
 const N='74HC04',D='74HC08',O='74HC32';
