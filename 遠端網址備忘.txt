@@ -213,3 +213,6 @@ https://fbkstj.github.io/stj/#page/exam_archive
 
 【模擬實作】Arduino 音符視覺化（五線譜／鋼琴動畫、虛擬控制板、Web Serial 連 Arduino Nano；原始產生器在雲端硬碟 114學年均質化上課簡報\Arduino\07_音符視覺化\tools）：
 https://fbkstj.github.io/stj/#page/arduino_music
+
+【電子電路】數位電子乙級成果總覽（50 個 CPLD 專案、10 份電路板正反面、接腳表、影片；圖片在 digital_b_results 資料夾）：
+https://fbkstj.github.io/stj/#page/digital_b_results
