@@ -37,6 +37,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 .vid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 36px}.vid>div{border-top:2px solid var(--new);padding:14px 0 18px}.vid p{margin:0}
 .todo{background:var(--pcb);color:#fff}.todo li{margin-bottom:10px}.todo ul{padding-left:1.2em;max-width:72ch}
 dialog{width:min(96vw,1600px);height:94vh;max-width:none;max-height:none;border:0;border-radius:12px;padding:0;background:#fff;color:#111}dialog::backdrop{background:#000a}.dz{display:flex;flex-direction:column;height:100%}.dz header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #ccc}.dz header b{flex:1}.dz button{background:#fff;color:#111;border-color:#bbb}.dz div{flex:1;overflow:auto}.dz img{max-width:none;margin:auto}
+.dl{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;text-align:center;align-items:center}.dl span{color:var(--mut);font-size:14px}.dl a,.zip{display:block;text-decoration:none;font-weight:700;line-height:1.25;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--link);padding:10px 2px;min-height:44px}.dl a:hover,.zip:hover{border-color:var(--new)}.dl small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.zip{display:inline-block;padding:10px 18px;margin-top:12px;background:var(--new);color:#fff}.steps{padding-left:1.4em;margin:0}.steps li{margin-bottom:8px}
 @media(max-width:860px){.hero .in,.pick{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}th,td{padding:7px 6px}table{font-size:14px}.nums b{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
@@ -47,26 +48,31 @@ dialog{width:min(96vw,1600px);height:94vh;max-width:none;max-height:none;border:
 <p class="warn">到 2027/1/1 為止都只有編譯、模擬與圖面檢查，還沒燒錄，也沒在電路板上測過。</p>
 </div><div><div class="flip" id="flip"><div><img src="digital_b_results/hero_F.png" alt="第 1 題 B 組電路板正面：CPLD 子板、電阻、電晶體與四位數七段顯示器"><img src="digital_b_results/hero_B.png" alt="第 1 題 B 組電路板反面：裸銅線走線"></div></div>
 <div class="flipbar"><span id="side" aria-live="polite">第 1 題 B 組・正面（零件面）</span><button id="flipbtn" type="button">翻到反面</button></div></div></div></header>
-<nav aria-label="分類"><div><a href="#cpld">CPLD 專案</a><a href="#boards">電路板正反面</a><a href="#all">十份一覽</a><a href="#pins">接腳表</a><a href="#videos">教學影片</a><a href="#checks">檢查結果</a><a href="#todo">還沒做的</a></div></nav>
+<nav aria-label="分類"><div><a href="#cpld">CPLD 專案</a><a href="#burn">燒錄檔下載</a><a href="#boards">電路板正反面</a><a href="#all">十份一覽</a><a href="#pins">接腳表</a><a href="#videos">教學影片</a><a href="#checks">檢查結果</a><a href="#todo">還沒做的</a></div></nav>
 <main>
 <section class="band" id="cpld"><div class="in"><h2>CPLD 專案</h2><p>先選題目，再點一格。橫向是顯示組，直向是接腳組。</p>
 <div class="tabs" id="cq"></div>
 <div class="pick"><div><div class="grid" id="mx"></div><p class="note mt" id="mxn"></p></div><div><h3 id="cn"></h3><div class="well" id="seg"></div><p class="note" id="segn" style="margin-top:8px"></p><div id="cs"></div></div></div>
 <div class="mt" id="cf"></div><div class="mt"><h3>專案檔案</h3><div id="cfiles"></div></div></div></section>
 
-<section class="band soft" id="boards"><div class="in"><h2>電路板正面與反面</h2><p>圖取自各組要列印的 PDF，點圖可以放大。反面是翻過來看的樣子，左右和正面相反。</p>
+<section class="band soft" id="burn"><div class="in"><h2>燒錄檔下載</h2><p>點一格就下載那一組的 <code>.pof</code>，晶片是 EPM3064ALC44-10。橫向是顯示組，直向是接腳組，接腳組要和焊好的電路板同一組。</p>
+<div class="two mt"><div><h3>第 1 題　四位數顯示</h3><div class="dl" id="d1"></div><a class="zip" id="z1">下載第 1 題全部 25 個（zip）</a></div><div><h3>第 2 題　鍵盤輸入顯示</h3><div class="dl" id="d2"></div><a class="zip" id="z2">下載第 2 題全部 25 個（zip）</a></div></div>
+<div class="two mt"><div><h3>燒錄前先確認</h3><ul class="steps"><li><b>電源只能接 3.3V，不可接 5V。</b>接上前先用三用電表量。</li><li>第 1 題是範例號碼。換成自己的號碼，要改 DIG1～DIG4 再重新編譯。</li><li>第 2 題用在 C0～C2 各接 2.2k 電阻到 GND 的電路板。地線接左下或右下，都用同一個檔。</li><li>這些檔案已編譯並通過模擬，還沒在實際電路板上燒錄測試。</li></ul></div>
+<div><h3>燒錄步驟</h3><ol class="steps"><li>電路板接 3.3V 電源，接上 USB-Blaster，LED1 要亮。沒亮先斷電，檢查方向和焊點。</li><li>開 Quartus II，選 Tools → Programmer。</li><li>按 Hardware Setup，選 USB-Blaster。Mode 選 JTAG。</li><li>按 Add File，選下載的 <code>.pof</code>，確認晶片是 EPM3064AL44。</li><li>勾選 Program/Configure 和 Verify，按 Start，等進度到 100%。</li></ol></div></div></div></section>
+
+<section class="band" id="boards"><div class="in"><h2>電路板正面與反面</h2><p>圖取自各組要列印的 PDF，點圖可以放大。反面是翻過來看的樣子，左右和正面相反。</p>
 <p>第 2 題是左側接地版：地線接子板左下 GND（第 15 腳），由 91.4 mm 縮短成 58.4 mm。</p>
 <div class="tabs" id="bq"></div><div class="tabs" id="bg"></div>
 <div class="two" id="bf"></div><div class="mt" id="bs"></div><div class="mt"><h3>電路板檔案</h3><div id="bfiles"></div></div></div></section>
 
-<section class="band" id="all"><div class="in"><h2>十份電路板一覽</h2><p>左邊正面，右邊反面。點一組會跳到上面的大圖。</p><div class="all" id="al"></div></div></section>
+<section class="band soft" id="all"><div class="in"><h2>十份電路板一覽</h2><p>左邊正面，右邊反面。點一組會跳到上面的大圖。</p><div class="all" id="al"></div></div></section>
 
-<section class="band soft" id="pins"><div class="in"><h2>接腳表</h2><p>數字是 CPLD 的腳位，時脈 CLK 都是 43。<mark>紅底線</mark>是試題沒有指定、自己補的腳。</p>
+<section class="band" id="pins"><div class="in"><h2>接腳表</h2><p>數字是 CPLD 的腳位，時脈 CLK 都是 43。<mark>紅底線</mark>是試題沒有指定、自己補的腳。</p>
 <h3>第 1 題</h3><div class="scroll"><table id="p1"></table></div><h3 class="mt">第 2 題</h3><div class="scroll"><table id="p2"></table></div></div></section>
 
-<section class="band" id="videos"><div class="in"><h2>教學影片</h2><p>都是最新版。修正版加上「電源 3.3V，不可接 5V」的提醒，第 2 題的 KiCad 和焊接影片，地線示範接子板右下 GND（第 16 腳）；這一頁的電路板圖已改接左下（第 15 腳），看影片時請留意。</p><div class="vid" id="vd"></div></div></section>
+<section class="band soft" id="videos"><div class="in"><h2>教學影片</h2><p>都是最新版。修正版加上「電源 3.3V，不可接 5V」的提醒，第 2 題的 KiCad 和焊接影片，地線示範接子板右下 GND（第 16 腳）；這一頁的電路板圖已改接左下（第 15 腳），看影片時請留意。</p><div class="vid" id="vd"></div></div></section>
 
-<section class="band soft" id="checks"><div class="in"><h2>檢查結果</h2>
+<section class="band" id="checks"><div class="in"><h2>檢查結果</h2>
 <div class="two mt"><div><h3>CPLD</h3><table><thead><tr><th>項目</th><th>第 1 題</th><th>第 2 題</th></tr></thead><tbody id="ck1"></tbody></table></div>
 <div><h3>KiCad 電路板（第 1 題 B～E 組、第 2 題 A～E 組）</h3><table><thead><tr><th>項目</th><th>結果</th></tr></thead><tbody>
 <tr><td>電路圖檢查（ERC）</td><td>9 份都是 0 錯誤、0 警告</td></tr><tr><td>未連線</td><td>0</td></tr><tr><td>電路圖與走線</td><td>網路一致，第 1 題 46 條、第 2 題 39 條</td></tr><tr><td>走線</td><td>40 mil，全部在反面，沒有跳線</td></tr><tr><td>接腳</td><td>由走線追回，和兩張接腳表一致</td></tr><tr><td>電路板檢查（DRC）</td><td>只剩文字、零件外框與焊點重疊的外觀提示</td></tr></tbody></table></div></div>
@@ -92,7 +98,7 @@ const KEY=['1','4','7','＊','2','5','8','0','3','6','9','＃'],PAD=['1','2','3'
 const WHAT={J:'應考日期＋崗位編號',K:'崗位編號＋術科測試編號後 2 碼',L:'試題編號＋術科測試編號後 3 碼',M:'術科測試編號後 3 碼＋試題編號',N:'崗位編號＋應考日期'},SHOW={J:'28.01',K:'01.78',L:'1.678',M:'678.1',N:'01.28'};
 const DESC={qpf:'Quartus 專案，用這個開啟',bdf:'電路圖',qsf:'腳位與設定',pof:'燒錄檔',vwf:'模擬輸入波形',pin:'編譯後的腳位表',tdf:'字型表',kicad_pro:'KiCad 專案，用這個開啟',kicad_sch:'電路圖',kicad_pcb:'電路板',png:'四張 PDF 的預覽圖','compile.log':'編譯紀錄','sim.log':'模擬紀錄','50-F.pdf':'正面','50-FU.pdf':'正面加格線','50-B.pdf':'反面','50-BU.pdf':'反面加格線'};
 const desc=f=>{const b=f.split('/').pop();return DESC[b]||DESC[b.split('.').pop()]||''},size=n=>n<1024?n+' B':Math.round(n/1024)+' KB';
-const files=o=>`<p class="note">專案資料夾 <code>${o.n}</code> 共 ${o.N} 個檔案，主要的如下。專案檔由老師保管，這裡只列出檔名與用途。</p><table><thead><tr><th>檔案</th><th>用途</th><th class="r">大小</th></tr></thead><tbody>${o.f.map(([f,s])=>`<tr><td><code>${f}</code></td><td>${desc(f)}</td><td class="r">${size(s)}</td></tr>`).join('')}</tbody></table>`;
+const files=o=>`<p class="note">專案資料夾 <code>${o.n}</code> 共 ${o.N} 個檔案，主要的如下。燒錄檔可以下載，其他檔案由老師保管，這裡只列出檔名與用途。</p><table><thead><tr><th>檔案</th><th>用途</th><th class="r">大小</th></tr></thead><tbody>${o.f.map(([f,s])=>`<tr><td><code>${f.endsWith('.pof')?pofA(f,f):f}</code></td><td>${desc(f)}</td><td class="r">${size(s)}</td></tr>`).join('')}</tbody></table>`;
 const fig=(src,cap)=>`<figure class="fig"><button type="button" data-zoom="${src}" data-cap="${cap}"><img src="digital_b_results/${src}" alt="${cap}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
 // CPLD
 let q='1',g='A',k='K',key='＊';
@@ -105,7 +111,7 @@ function cpld(){const o=D.c[q+g+k];
  $('mx').innerHTML='<span></span>'+K.map(x=>`<span>${x} 組</span>`).join('')+G.map(a=>`<span>${a} 組腳位</span>`+K.map(b=>`<button type="button" data-g="${a}" data-k="${b}" class="${isNew(q,a,b)?'nw':''}" aria-pressed="${a===g&&b===k}" aria-label="${a} 組腳位 ${b} 組顯示">${a}${b}${q==='1'?`<small>${SHOW[b]}</small>`:''}</button>`).join('')).join('');
  $('mxn').textContent=`實線框是 2027/1/1 新做的（${q==='1'?24:16} 個），虛線框是較早完成的（${q==='1'?1:9} 個）。`;
  $('cn').textContent=o.n;seg();
- $('cs').innerHTML=`<table><tbody><tr><th>編譯</th><td>${o.w[0]} 錯誤、${o.w[1]} 警告</td></tr><tr><th>用量</th><td>${o.m}／64 巨集單元</td></tr><tr><th>腳位</th><td>${pin(q).map(([t,s])=>`<span class="nb">${t} ${o.p[s]}</span>`).join('、')}、CLK ${o.p.CLK}</td></tr></tbody></table>`;
+ $('cs').innerHTML=`<table><tbody><tr><th>編譯</th><td>${o.w[0]} 錯誤、${o.w[1]} 警告</td></tr><tr><th>用量</th><td>${o.m}／64 巨集單元</td></tr><tr><th>腳位</th><td>${pin(q).map(([t,s])=>`<span class="nb">${t} ${o.p[s]}</span>`).join('、')}、CLK ${o.p.CLK}</td></tr><tr><th>燒錄檔</th><td>${pofA(o.n+'.pof',o.n+'.pof')}</td></tr></tbody></table>`;
  $('cf').innerHTML=fig(o.n+'.svg',`${o.n} 的 Quartus 電路圖`);$('cfiles').innerHTML=files(o)}
 const pin=q=>q==='1'?[...['D1','D2','D3','D4'].map(x=>[x,x]),...[...'abcdefg'].map((x,i)=>[x,`SEG[${i}]`]),['小數點','SEG[7]']]:['C0','C1','C2','R0','R1','R2','R3',...'abcdefg'].map(x=>[x,x]);
 // 電路板
@@ -117,6 +123,9 @@ function board(){const p=`B${bq}${bg}_`,t=T(bq,bg);
  $('bf').innerHTML=fig(p+(gr?'FU':'F')+'.png',`${t}　正面（零件面）${gr?'，加格線':''}`)+fig(p+(gr?'BU':'B')+'.png',`${t}　反面（走線面），${B().s} 段走線${gr?'，加格線':''}`);
  $('bs').innerHTML=fig(p+'sch.svg',`${t}　KiCad 電路圖`);$('bfiles').innerHTML=files(B())}
 $('al').innerHTML=['1','2'].map(q=>G.map(g=>`<div><h3>${T(q,g)}${q+g==='1A'?'<span class="note">　較早完成</span>':''}</h3><div class="pr"><img src="digital_b_results/B${q}${g}_F.png" alt="${T(q,g)}正面" loading="lazy"><img src="digital_b_results/B${q}${g}_B.png" alt="${T(q,g)}反面" loading="lazy"></div><button type="button" data-b="${q}${g}" style="margin-top:6px">看大圖</button></div>`).join('')).join('');
+// 燒錄檔
+const POF='digital_b_results/pof/',pofA=(n,t)=>`<a href="${POF+n}" download aria-label="下載 ${n}">${t}</a>`;
+for(const q of '12'){$('d'+q).innerHTML='<span></span>'+K.map(x=>`<span>${x} 組</span>`).join('')+G.map(a=>`<span>${a} 組腳位</span>`+K.map(b=>pofA(D.c[q+a+b].n+'.pof',a+b+(q==='1'?`<small>${SHOW[b]}</small>`:''))).join('')).join('');$('z'+q).href=POF+`Q${q}_pof.zip`;$('z'+q).download=''}
 // 接腳表
 const OWN={'1':{},'2':{A:[11,12,29,31],B:[12,14,31,33],C:[4,12,31,41],D:[12,21,24,31],E:[6,16,27,37]}},GIV={A:[4,5,6,8,9,24,25,26,27,28],B:[16,18,19,20,21,34,37,39,40,41],C:[5,6,8,9,11,33,34,37,39,40],D:[14,16,18,19,20,25,26,27,28,29],E:[8,9,11,12,14,28,29,31,33,34]};
 for(const q of '12')$('p'+q).innerHTML='<thead><tr><th>組</th>'+pin(q).map(x=>`<th>${x[0]}</th>`).join('')+'</tr></thead><tbody>'+G.map(g=>`<tr><th>${g}</th>`+pin(q).map(([,s])=>{const n=D.c[q+g+'J'].p[s],own=q==='1'?!GIV[g].includes(n):OWN[2][g].includes(n);return `<td>${own?`<mark>${n}</mark>`:n}</td>`}).join('')+'</tr>').join('')+'</tbody>';
